@@ -1,0 +1,179 @@
+/* 1. Body Styling (Meets font-family and font color requirements) */
+/* =============================================
+   intereststyle.css — BYU Football Page
+   Clean & Professional: Navy, White, Light Gray
+   ============================================= */
+
+/* 1. Smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 2. Body — font family and base font color */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #1a202c;
+    margin: 0;
+    padding: 0;
+}
+
+/* 3. Div 1: Navigation Bar */
+.nav-header {
+    background-color: #002255;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: #a8c4f0;
+}
+
+/* 4. Div 2: Hero Section */
+.hero-section {
+    background-color: #002255;
+    color: #ffffff;
+    text-align: center;
+    padding: 70px 20px 60px;
+    border-bottom: 5px solid #0047bb;
+}
+
+.hero-section h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.hero-section p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 28px;
+    color: #ccd9f0;
+    line-height: 1.7;
+}
+
+/* 5. Jump Button — clean pill style */
+.jump-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 28px;
+    background-color: #ffffff;
+    color: #002255;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-radius: 30px;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s, color 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.jump-button:hover {
+    background-color: #0047bb;
+    color: #ffffff;
+}
+
+/* 6. Div 3: Main Content Body */
+.content-body {
+    max-width: 820px;
+    margin: 50px auto;
+    background-color: #ffffff;
+    padding: 45px 50px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 7. Headings */
+h2 {
+    color: #002255;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 36px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+/* 8. Paragraph text */
+p {
+    line-height: 1.8;
+    color: #2d3748;
+    margin-bottom: 16px;
+}
+
+/* 9. Lists */
+ol {
+    padding-left: 1.4rem;
+    margin-bottom: 20px;
+}
+
+ol li {
+    margin-bottom: 12px;
+    line-height: 1.7;
+    color: #1a202c;
+}
+
+ul {
+    padding-left: 1.4rem;
+    margin-top: 6px;
+}
+
+ul li {
+    margin-bottom: 6px;
+    line-height: 1.7;
+    color: #4a5568;
+}
+
+/* 10. Images, iframes, Tableau */
+img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    display: block;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+iframe {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    display: block;
+}
+
+.tableauPlaceholder {
+    max-width: 100%;
+    margin-bottom: 25px;
+}
+
+/* 11. Footer area at bottom of content */
+.page-footer {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #002255;
+    color: #a0aec0;
+    font-size: 0.85rem;
+    margin-top: 60px;
+}
+
+.page-footer a {
+    color: #a8c4f0;
+    text-decoration: none;
+}
+
+.page-footer a:hover {
+    color: #ffffff;
+}

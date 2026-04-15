@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYU Football Trivia - Reggie Frischknecht</title>
+    
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #e2e8f0;
+            color: #1a202c;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .nav-header {
+            width: 100%;
+            background-color: #002255; /* BYU Navy */
+            padding: 15px 30px;
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .game-container {
+            background-color: white;
+            width: 90%;
+            max-width: 600px;
+            margin-top: 50px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 { color: #002255; }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #e2e8f0;
+            border-color: #002255;
+        }
+
+        .btn.correct {
+            background-color: #4ade80; /* Green */
+            border-color: #22c55e;
+            color: white;
+        }
+
+        .btn.wrong {
+            background-color: #f87171; /* Red */
+            border-color: #ef4444;
+            color: white;
+        }
+
+        #next-btn, #restart-btn {
+            background-color: #002255;
+            color: white;
+            border: none;
+            margin-top: 20px;
+            display: none; /* Hidden until a question is answered */
+        }
+
+        #next-btn:hover, #restart-btn:hover { background-color: #001133; }
+        
+        #score-tracker { font-size: 1.2rem; font-weight: bold; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="nav-header">
+        <a href="fromScratch.html" class="nav-link">&#8592; Back to BYU Football Page</a>
+        
+    </div>
+
+    <div class="game-container">
+        <h1>Cougar Football Trivia</h1>
+        <div id="score-tracker">Score: <span id="score">0</span> / 5</div>
+        
+        <h2 id="question">Loading question...</h2>
+        
+        <div id="answer-buttons">
+            </div>
+
+        <button id="next-btn" class="btn">Next Question</button>
+        <button id="restart-btn" class="btn">Play Again</button>
+    </div>
+
+    <script>
+        // 1. The Trivia Questions Data
+        const questions = [
+            {
+                question: "In what year did BYU win the National Championship?",
+                answers: [
+                    { text: "1976", correct: false },
+                    { text: "1984", correct: true },
+                    { text: "1990", correct: false },
+                    { text: "1996", correct: false }
+                ]
+            },
+            {
+                question: "Which BYU Quarterback won the Heisman Trophy in 1990?",
+                answers: [
+                    { text: "Steve Young", correct: false },
+                    { text: "Jim McMahon", correct: false },
+                    { text: "Ty Detmer", correct: true },
+                    { text: "Zach Wilson", correct: false }
+                ]
+            },
+            {
+                question: "What conference is BYU Football currently playing in?",
+                answers: [
+                    { text: "Big 12", correct: true },
+                    { text: "Pac-12", correct: false },
+                    { text: "Mountain West", correct: false },
+                    { text: "Independent", correct: false }
+                ]
+            },
+            {
+                question: "What is the famous, massive pastry sold at LaVell Edwards Stadium?",
+                answers: [
+                    { text: "The Y Donut", correct: false },
+                    { text: "Provo Pretzel", correct: false },
+                    { text: "Cougar Tail", correct: true },
+                    { text: "Cosmo's Churro", correct: false }
+                ]
+            },
+            {
+                question: "Who was the first former player under LaVell Edwards to become the Head Coach?",
+                answers: [
+                    { text: "Bronco Mendenhall", correct: false },
+                    { text: "Gary Crowton", correct: false },
+                    { text: "Kalani Sitake", correct: true },
+                    { text: "Steve Sarkisian", correct: false }
+                ]
+            }
+        ];
+
+        // 2. HTML Elements Hooked to Variables
+        const questionElement = document.getElementById("question");
+        const answerButtons = document.getElementById("answer-buttons");
+        const nextButton = document.getElementById("next-btn");
+        const restartButton = document.getElementById("restart-btn");
+        const scoreElement = document.getElementById("score");
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        // 3. Start Game Function
+        function startGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreElement.innerText = score;
+            nextButton.style.display = "none";
+            restartButton.style.display = "none";
+            showQuestion();
+        }
+
+        // 4. Display the Question and Answers
+        function showQuestion() {
+            resetState();
+            let currentQuestion = questions[currentQuestionIndex];
+            questionElement.innerText = currentQuestion.question;
+
+            currentQuestion.answers.forEach(answer => {
+                const button = document.createElement("button");
+                button.innerText = answer.text;
+                button.classList.add("btn");
+                if (answer.correct) {
+                    button.dataset.correct = answer.correct;
+                }
+                button.addEventListener("click", selectAnswer);
+                answerButtons.appendChild(button);
+            });
+        }
+
+        // 5. Clear old buttons
+        function resetState() {
+            nextButton.style.display = "none";
+            while (answerButtons.firstChild) {
+                answerButtons.removeChild(answerButtons.firstChild);
+            }
+        }
+
+        // 6. Handle User Clicks
+        function selectAnswer(e) {
+            const selectedBtn = e.target;
+            const isCorrect = selectedBtn.dataset.correct === "true";
+            
+            if (isCorrect) {
+                selectedBtn.classList.add("correct");
+                score++;
+                scoreElement.innerText = score;
+            } else {
+                selectedBtn.classList.add("wrong");
+            }
+
+            // Lock all buttons and highlight the right answer
+            Array.from(answerButtons.children).forEach(button => {
+                if (button.dataset.correct === "true") {
+                    button.classList.add("correct");
+                }
+                button.disabled = true;
+            });
+
+            // Show Next or Restart Button
+            if (currentQuestionIndex < questions.length - 1) {
+                nextButton.style.display = "block";
+            } else {
+                questionElement.innerText = `Game Over! You scored ${score} out of ${questions.length}!`;
+                restartButton.style.display = "block";
+            }
+        }
+
+        // 7. Button Listeners to move forward
+        nextButton.addEventListener("click", () => {
+            currentQuestionIndex++;
+            showQuestion();
+        });
+
+        restartButton.addEventListener("click", startGame);
+
+        // 8. Boot up the game!
+        startGame();
+    </script>
+</body>
+</html>
